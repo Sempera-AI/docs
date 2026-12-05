@@ -25,6 +25,10 @@ The standard REST refusal has this shape (protocol and compatibility exceptions 
 | `validation_failed` | 400 | A field is missing or wrong (`field` names it) |
 | `AGENT_ENV_UNPINNED` | 400 | The call asked for the production version of an agent that has no version pinned to production |
 | `credits_exhausted` | 402 | Not enough credits for this building action, so nothing started. Carries `needed`, `balance`, `debt` and, where buying can work, `buy_path`. Live agents are not affected ([Billing boundaries](/billing-boundaries)) |
+| `plan_feature_not_included` | 402 | The workspace's plan does not include this feature |
+| `upgrade_required` | 402 | The action needs a higher plan; the error says what to change |
+| `free_view_only` | 403 | The workspace is view-only, so actions that place calls or change things are refused. Reads and exports still work |
+| `trial_standard_voice_only` | 403 | A trial workspace may use only the standard voice |
 | `not_found` | 404 | No such resource in your scope |
 | `method_not_allowed` | 405 | This route does not support the HTTP method; `Allow` lists supported methods |
 | `conflict` | 409 | A rule refused it (a stale draft, a live version, a taken number); `reason` may carry a finer code |
@@ -57,6 +61,7 @@ The standard REST refusal has this shape (protocol and compatibility exceptions 
 | `provider_timeout` | 504 | A service Sempera called did not answer in time |
 | `owner_setup_required` | 503 | A feature the workspace owner has not configured yet |
 | `credits_unavailable` | 503 | The credit balance could not be read, so nothing started. Live agents are not affected |
+| `support_unconfigured` | 503 | Support request delivery is not set up on this deployment, so nothing was sent |
 | `service_unavailable` | 503 | A required service or stored record cannot be read right now; check the operation's state before retrying a write |
 | `internal_error` | 500 | Quote the `request_id` to support |
 

@@ -108,6 +108,7 @@
             "group": "Tools and integrations",
             "pages": [
               "tools-and-integrations",
+              "integrations",
               "snippets",
               "secrets-and-signing",
               "automations",
@@ -130,6 +131,7 @@
               "workspaces",
               "security-and-privacy",
               "billing-boundaries",
+              "help-common-questions",
               "app-features"
             ]
           },

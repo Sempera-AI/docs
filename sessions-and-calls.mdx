@@ -299,7 +299,7 @@ with urllib.request.urlopen(req) as res:
 | `voice`, `language`, `task`, `max_duration`, `keywords` | Aliases for `settings.voice_id`, `.language`, `.prompt`, `.max_call_minutes`, `.keywords`. Duration is a whole number of minutes, 2 through 60, subject to the platform's stricter safety ceiling. With `mode` `prompt`, `task` is the whole conversation and is required. Otherwise the task supplements published rules. Keywords require a recognizer with per-call word-list support; otherwise `400` names `settings.keywords` |
 | `mode` | `agent` (default) or `prompt`. See Prompt mode below. `prompt_only` is not a field |
 | `block_interruptions` | Boolean: true blocks interruption, false allows it. Cannot be combined with interruption settings |
-| `background_track` | Alias for `settings.background_noise`: `none`/`off`, `office`, `coffee_shop`, `restaurant`, `call_center`, `city_street`, `analog_phone`, `digital_phone` |
+| `background_track` | Alias for `settings.background_noise`: `none`/`off`, `office`, `cafe`, `restaurant`, `call_center`, `city_street`, `phone_line`, `phone_line_digital` |
 | `request_data` | Alias for `settings.call_data`: a nonempty object of named text values. Never combine both spellings. Available throughout the call, separate from opening-template metadata |
 
 `call_data` is an object of up to 20 named text values for this conversation only. A key starts with a letter and contains only letters, digits and underscores, at most 40 characters; each value is at most 200 characters. The runtime binds these as call facts without changing the published agent. Do not send credentials in call data. The App's version picker lists the currently available published phone version and refuses an unavailable selection rather than silently replacing it. Scheduling in the App creates a deferred batch only when the scheduler is enabled; the public single-call API still places calls now.
@@ -357,6 +357,18 @@ The response includes `id`, `agent_id`, `object: call_translation`, `target` and
 Creation persists and starts the batch, then advances one due pass through the existing consent, do-not-contact, quota and call-cap gates. Future windows and retries remain queued. The response includes the scheduler's actual state: automatic continuation requires the existing deployment switch `SEMPERA_OUTBOUND_SCHEDULER=1`; no API changes that switch or raises caps. `POST /v2/batches/{batch_id}/run`, with an idempotency key, also advances due recipients using that same checkpointed path.
 
 `GET /v2/batches/list`, `GET /v2/batches/{batch_id}` and `GET /v2/batches/{batch_id}/logs` return real persisted records and attempts. Lists and logs support `take` and `skip`; logs also accept `direction=asc|desc`. `POST /v2/batches/{batch_id}/stop` stops future recipients and retries, not an already connected call. Repeating stop is safe. Every endpoint subscribed to `batch.updated` receives signed events with `batch_id`, `state` and `summary` after passes and lifecycle changes. A `status_webhook` must name an endpoint subscribed to `batch.updated` (otherwise `400`), and receives each event once. A failed notification never turns a placed batch into an error. All resources are workspace and agent scoped.
+
+### Requested callbacks
+
+A caller can ask an agent to ring them back. Sempera calls back only inside a standing approval you give, and each callback is checked by the same consent, do-not-contact, quota and call-cap gates as any outbound call.
+
+`GET /v2/sales/callbacks/approval` requires `calls:read` and the query `agent_id`; it returns the agent's current callback approval.
+
+`POST /v2/sales/callbacks/approval` requires `calls:write` and `Idempotency-Key`. Send `agent_id`, `expected_config_sha256` (the agent configuration the approval covers) and `operator_approved` (`true` to approve, `false` to revoke). Optional fields are `agent_version`, `record_ids` (up to 10000 callback records), and `valid_until` (a date-time). An approval that does not match the agent's current configuration is refused.
+
+`POST /v2/sales/callbacks/schedule` requires `calls:write` and `Idempotency-Key`. Send only `source_ref`, the reference of the authenticated callback request; any other field is refused with `400`. It schedules that one callback.
+
+A refusal on these routes is a `409` `conflict` whose message says why.
 
 The workspace Outbound list offers recorded attempts and owner-only Start, Resume, Pause and Stop actions using the same guarded lifecycle as the agent's Outbound page. Each action asks for confirmation; Stop requires a reason. Starting or resuming makes the batch eligible for the scheduler, not proof that a recipient was contacted. The list's `single_call` flag identifies one-call checkpoints, which do not offer batch lifecycle actions. Attempts show status and time without recipient numbers or provider messages.
 
