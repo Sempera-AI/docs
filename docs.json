@@ -210,11 +210,5 @@
       "source": "/mcp",
       "destination": "/connect-mcp"
     }
-  ],
-  "integrations": {
-    "posthog": {
-      "apiKey": "phc_mUd7H4HgpQNLgX86bXmq3LSXDHkKdDotA2V9zFoBRpiM",
-      "apiHost": "https://us.i.posthog.com"
-    }
-  }
+  ]
 }
