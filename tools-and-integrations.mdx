@@ -111,17 +111,34 @@ Open Connections and choose a provider. A provider that is not available yet say
 
 Disconnect removes the connection stored for this workspace. If the provider confirms the revocation, Sempera has forgotten the grant. If another connection is still signed in as the same account, that account's access is left in place. If the provider does not confirm the revocation, the App asks you to remove Sempera's access in that provider's own settings. You do not register Sempera's apps or set values on Sempera's servers.
 
+## Salesforce setup for your admin
+
+Salesforce connects through the Sempera package, which your Salesforce admin installs once per org. Do this before the first connection. Salesforce is not yet generally available for connection, so treat this as the setup path for an org that has been given access.
+
+**Step 1, install the package.** Open the install link: `[install link: added here when the package is released to customers]`. Choose Install for Admins Only, and approve the access it asks for. Do this in a sandbox first if you want to try it.
+
+**Step 2, apply the four policy settings.** The package cannot carry these, so each org sets them once. In Salesforce Setup, search App Manager, find the Sempera app, open the row's menu and choose Manage, then Edit Policies. Save the policy page when all four are set.
+
+1. **Refresh Token Policy:** choose "Expire refresh token after" and set 30 days. Sempera shows the connection as signed out when a token expires, and you reconnect.
+2. **Refresh token rotation:** on the same page, turn on "Rotate refresh tokens" (shown under the OAuth policies, or as "Enable Refresh Token Rotation" in orgs that manage the app as an external client app). Each use of a refresh token then issues a new one.
+3. **Permitted Users:** choose "Admin approved users are pre-authorized", then add the profiles or permission sets that may connect. Users outside them cannot authorize. If you prefer self-service, choose "All users may self-authorize" instead.
+4. **IP Relaxation:** choose "Enforce IP restrictions", so your org's login IP ranges apply to Sempera's access.
+
+**Step 3, connect from the Sempera console.** Open Tools, then Connections, choose Create connection, then Salesforce. Pick Production or Sandbox to match where you installed the package, and approve in the Salesforce window. Connection is complete only after Salesforce confirms consent.
+
+If Sempera says "Install the Sempera package in Salesforce first", the org you signed in to does not have the package yet. Install it there (step 1), or choose the other of Production and Sandbox, then connect again.
+
 ## Console integration availability
 
 A listing does not mean an app can be connected. Check each app's availability before starting setup.
 
 | App | Availability |
 | --- | --- |
-| [iMessage](https://sempera.org/integrations/imessage/) | Status today: Built, not released. Tested offline only; live proof is still needed. |
-| [Google Sheets](https://sempera.org/integrations/google-sheets/) | Status today: Built, not released. Tested offline only; live proof is still needed. |
+| [iMessage](https://sempera.org/integrations/imessage/) | Status today: In beta. Our team sets it up with you; live proof is still needed. |
+| [Google Sheets](https://sempera.org/integrations/google-sheets/) | Status today: In beta. You can connect it from Integrations; live proof is still needed. |
 | [Google Slides](https://sempera.org/integrations/google-slides/) | Status today: In beta. You can connect it from Integrations; live proof is still needed. |
 | [Google Forms](https://sempera.org/integrations/google-forms/) | Status today: In beta. You can connect it from Integrations; live proof is still needed. |
-| [iCloud Contacts](https://sempera.org/integrations/icloud-contacts/) | Status today: Built, not released. Tested offline only; live proof is still needed. |
+| [iCloud Contacts](https://sempera.org/integrations/icloud-contacts/) | Status today: In beta. You can connect it from Integrations; live proof is still needed. |
 
 ## Hosted console connection routes
 

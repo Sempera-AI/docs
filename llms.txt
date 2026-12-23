@@ -12,11 +12,14 @@ Key facts:
 
 ## Pricing context
 
-- Start: C$129 a month for 300 included minutes, or C$1,290 a year.
-- Growth: C$249 a month for 700 included minutes, or C$2,490 a year.
-- Larger plans: [contact Sempera](https://sempera.org/about/#contact).
+- Start: $39 a month for 250 included minutes, or $390 a year.
+- Pro: $79 a month for 500 included minutes, or $790 a year.
+- Max: $129 a month for 800 included minutes, or $1,290 a year.
+- Ultra: $249 a month for 1,500 included minutes, or $2,490 a year.
+- Prices are in US dollars. Annual billing is pay 10 months, get 12.
+- Enterprise: [contact Sempera](https://sempera.org/about/#contact).
 - About 10 free minutes to try it on [sign-up](https://app.sempera.org/sign-up). No card needed, no time limit, and no phone number on the trial.
-- Credit packs, one-off and in Canadian dollars: C$20 for 200 credits; C$50 for 550 credits; C$100 for 1,200 credits. Credits are not included call minutes.
+- One-time minute packs, in US dollars: $19 for 120 minutes; $39 for 300 minutes; $69 for 600 minutes; $119 for 1,000 minutes. Not yet available for purchase.
 
 Paid plans are not open for purchase yet. Confirm the current plan and checkout terms at https://sempera.org/pricing/ before purchase.
 
@@ -42,6 +45,8 @@ Paid plans are not open for purchase yet. Confirm the current plan and checkout 
 - [AI phone number](https://sempera.org/ai-phone-number/): Sempera Phone information; not yet on sale
 - [Integrations](https://sempera.org/integrations/): Integration catalogue; confirm each required action before activation
 - [Book a demo](https://sempera.org/demo/): Hear an agent built from your own business information
+- [FAQ](https://sempera.org/faq/): Plain answers on cost, trial, languages, integrations and what is not enabled yet
+- [Compare](https://sempera.org/compare/): Sempera next to answering services, call centres, IVR menus and other AI phone agents
 
 ## Discovery
 
@@ -57,6 +62,7 @@ Paid plans are not open for purchase yet. Confirm the current plan and checkout 
 - [API overview](https://api.sempera.org/docs/api-overview.md): hostnames, versioning, IDs, JSON, timestamps, request ids, tracing.
 - [MCP for coding agents](https://api.sempera.org/docs/mcp.md): the MCP endpoint, the read-only tools and the scope each needs, protocol versions, answers, errors and paging, and what is not available over MCP.
 - [Authentication and credentials](https://api.sempera.org/docs/authentication.md): API keys, kinds, scopes, roles, the browser session token, service and CI identities, and what each can never do.
+- [Single sign-on](https://api.sempera.org/docs/single-sign-on.md): Admin guide:claim a domain, connect Okta, Microsoft Entra, Google Workspace or any SAML or OpenID Connect provider, test it, require it, and the owner break-glass.
 - [Agents](https://api.sempera.org/docs/agents.md): the Agent model, draft -> preview -> publish, immutable versions, rollback.
 - [Custom model connections](https://api.sempera.org/docs/custom-models.md): test a public HTTPS model endpoint and save a write-only credential as a draft; activation status and connection limits.
 - [Agent branches](https://api.sempera.org/docs/branches.md): a second draft of an agent, rebased and merged onto its main draft.
@@ -67,6 +73,7 @@ Paid plans are not open for purchase yet. Confirm the current plan and checkout 
 - [Sessions and calls](https://api.sempera.org/docs/sessions-and-calls.md): channel-neutral sessions, minting a Web voice session, phone calls, phone numbers.
 - [API chat](https://api.sempera.org/docs/api-chat.md): authenticated text conversations with a published agent, channel enablement, workspace-bound continuations and preview tool policy.
 - [Text messages](https://api.sempera.org/docs/sms.md): the numbers an agent texts from, its two-way text threads, and how the agent answers an inbound text.
+- [WhatsApp](https://api.sempera.org/docs/whatsapp.md): connecting your WhatsApp number, the 24 hour reply window, templates, opt-out and delivery state.
 - [Personal phone plan](https://api.sempera.org/docs/phone-plan.md): one number your AI assistants can use: limits, calls, texts, approvals, clients and signup.
 - [Live calls and live transcripts](https://api.sempera.org/docs/live-call-streams.md): the roster of calls in progress, one call's transcript so far and the workspace's active calls, each as a snapshot frame you read again to see a call move.
 - [Call recordings](https://api.sempera.org/docs/recordings.md): the recording state on a phone call and the short-lived download link, and what that link needs.
@@ -88,6 +95,7 @@ Paid plans are not open for purchase yet. Confirm the current plan and checkout 
 - [Migration and changelog](https://api.sempera.org/docs/changelog.md): the one-API cutover, retired hostnames, deprecation policy.
 - [Security and privacy](https://api.sempera.org/docs/security-and-privacy.md): how workspaces are kept apart, how credentials, scopes, secrets and signed links work, how call data behaves in the API, and how to report a concern.
 - [Billing boundaries](https://api.sempera.org/docs/billing-boundaries.md): what the API never does with money, which usage and cost reads exist, and where plans and invoices are managed.
+- [Common questions](https://api.sempera.org/docs/help-common-questions.md): short answers on accounts, billing and payment, and legal and privacy, generated from the one help source.
 - [Supported clients](https://api.sempera.org/docs/supported-clients.md): how you can connect today (any HTTP client, browsers, coding-agent clients over MCP): each road, its sign-in, its scopes and its setup guide.
 - [Connect ChatGPT](https://api.sempera.org/docs/connect-chatgpt.md): add Sempera Phone to ChatGPT as a custom MCP server with OAuth, the permissions it can hold, and how an approved call runs.
 - [Connect Claude](https://api.sempera.org/docs/connect-claude.md): add Sempera Phone as a custom connector in the app, or as a remote HTTP server from the terminal, both signed in with OAuth.

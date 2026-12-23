@@ -13,7 +13,7 @@ An Agent is Sempera's core product object: an AI phone agent that answers a busi
 
 ## Creating an agent from a template
 
-`POST /v1/agents` (`agents:write`) takes `name` (the business name) and an optional `template`. A template is a versioned role package, so a new agent starts with a real greeting, written instructions, structured call outcomes and a set of tests, not only a role name. `GET /v2/agents/starter-templates` (`agents:read`) lists the roles you can name, each with its `slug`, `title`, `description`, `version` and a short `capabilities_summary` (`can` and `cannot`). Omit `template` for a blank agent. An unknown slug is refused with `400 validation_failed` and nothing is created.
+`POST /v1/agents` (`agents:write`) takes `name` (the business name) and an optional `template`. A template is a versioned role package, so a new agent starts with a real greeting, written instructions, structured call outcomes and a set of tests, not only a role name. `GET /v2/agents/starter-templates` (`agents:read`) lists the roles you can name, each with its `slug`, `title`, `description`, `version` and a short `capabilities_summary` (`can` and `cannot`). Omit `template` for a blank agent. An unknown slug is refused with `400 validation_failed` and nothing is created. By default the create also builds the agent's first version, so the Agent comes back with `status: published`. Send `"draft_only": true` to create a draft only: no version is built or published, `status` is `draft`, `published_version_id` is `null`, and the agent goes live only when you call `POST /v1/agents/{id}/publish` (`agents:publish`). The MCP `create_agent` tool, and so any Zapier or Make step that uses it, always sends `draft_only`.
 
 | Template | What the agent does |
 | --- | --- |

@@ -505,7 +505,7 @@ The new writes carry `readOnlyHint: false`, explicit effect metadata, and the sa
 
 ## Build and test an agent from an outside AI client over REST
 
-A client that does not speak MCP can do the same over the REST API, with a key an owner of the workspace creates in Settings, API keys. The steps below need `agents:write` to create and edit a draft and to try it with a typed preview, and `tests:write` to run the test battery. The key reads results back with the matching `read` scopes. A key made in the App holds every scope a developer key may have, so it can also publish (`agents:publish`) and place a real outbound phone call (`calls:write`). Keep it private and do not paste it into a shared chat.
+A client that does not speak MCP can do the same over the REST API, with a key an owner of the workspace creates on the App's API Keys page. The steps below need `agents:write` to create and edit a draft and to try it with a typed preview, and `tests:write` to run the test battery. The key reads results back with the matching `read` scopes. A key made in the App holds every scope a developer key may have, so it can also publish (`agents:publish`) and place a real outbound phone call (`calls:write`). Keep it private and do not paste it into a shared chat.
 
 | Step | Method and path | Scope |
 | --- | --- | --- |

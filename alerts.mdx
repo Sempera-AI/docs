@@ -13,6 +13,7 @@ A metric alert rule says "tell me when X% of calls ...": when a share of an agen
 | --- | --- | --- |
 | `GET /v1/alerts` | `agents:read` | This workspace's rules. `limit` (1 to 200, default 50), `page` (default 1), `sort` (`name`, `status`, `last_saved`, `last_triggered`; default `last_saved`), `direction` (`asc`, `desc`; default `desc`), `agent_id` or `agentId` (rules that cover one agent, every-agent rules included). A `limit` or `page` out of range (`page` is at most 100000) is refused with `400 validation_failed`, not clamped |
 | `GET /v1/alerts/metrics` | `agents:read` | What a rule may measure and where it may notify |
+| `GET /v1/alerts/allowance-usage` | `agents:read` | Used and limit for each plan allowance of the workspace. Only a signed-in billing manager can read it; anyone else gets `403 forbidden`. `keys` (comma separated) narrows it. A group that cannot be read is named in `unavailable`, never shown as 0. No alert rule is involved |
 | `POST /v1/alerts` | `agents:write` | Create a rule. `201` |
 | `GET /v1/alerts/{id}` | `agents:read` | One rule and its trigger log, newest first |
 | `PATCH /v1/alerts/{id}` | `agents:write` | Change any field; the fields you leave out keep their values. Optional `expected_updated_at` makes the save conditional (see Editing together) |

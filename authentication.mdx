@@ -36,7 +36,7 @@ Authorization is two locks: the scope (what the credential was minted for) and t
 
 ## Minting and revoking
 
-A workspace owner creates keys in the Sempera App under Settings, API keys, or with `POST /v1/api-keys` (owner only, `api_keys:write`); either way the secret is shown once. The first key of a workspace is created in the App, because creating a key needs an owner's signed-in session or an admin key, and a developer key can never mint keys. `GET /v1/api-keys` lists keys without secrets. `DELETE /v1/api-keys/{id}` revokes immediately. `GET /v1/me` describes the calling credential.
+A workspace owner creates keys on the API Keys page of the Sempera App, or with `POST /v1/api-keys` (owner only, `api_keys:write`); either way the secret is shown once. The first key of a workspace is created in the App, because creating a key needs an owner's signed-in session or an admin key, and a developer key can never mint keys. `GET /v1/api-keys` lists keys without secrets. `DELETE /v1/api-keys/{id}` revokes immediately. `GET /v1/me` describes the calling credential.
 
 ## Connected clients
 
